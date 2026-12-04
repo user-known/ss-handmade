@@ -1,0 +1,84 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque/standard.css';
+@import '@fontsource/figtree/400.css';
+@import '@fontsource/figtree/500.css';
+@import '@fontsource/figtree/600.css';
+
+/* Brand tokens from the SS Handmade logo kit.
+   Balance: 60% paper, 25% walnut (text), 10% clay (logo), 5% sand (accent).
+   Sand is decoration only: it fails contrast for words. */
+@theme {
+  --color-paper: #f5f3f0;
+  --color-surface: #ece6df;
+  --color-walnut: #5c4a42;
+  --color-clay: #a0826d;
+  --color-sand: #d4a574;
+  --color-muted: #6e5b52;
+  --color-line: #dcd0c6;
+  --color-field: #8c776b;
+  --color-error: #9b3d2e;
+  --color-tint-1: #e7dfd6;
+  --color-tint-2: #eadbc8;
+  --color-tint-3: #dcd0c6;
+
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+
+  --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-walnut);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    font-family: var(--font-sans);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-walnut);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-tint-2);
+  }
+}
+
+/* Heavy, condensed poster type: Bricolage at its narrowest width. */
+@utility font-poster {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: -0.035em;
+  line-height: 0.86;
+}
+
+/* Gentle bob for the floating hero bag. */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(-1deg);
+  }
+}
+@utility animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
